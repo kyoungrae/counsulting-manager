@@ -7,7 +7,6 @@ import { fileURLToPath } from 'node:url'
 import { hashPassword, verifyPassword } from './password.js'
 import { createSessionStore } from './db.js'
 import { loginRateKey } from './gateway-rate.js'
-
 const cookieName = 'ewha_session'
 const dummyPasswordHash = await hashPassword(randomBytes(32).toString('hex'))
 
@@ -59,7 +58,7 @@ export function createApp({ db, sessionStore = createSessionStore(db), config })
     }
     next()
   })
-  app.use('/api', express.json({ limit: '64kb' }))
+  app.use('/api', express.json({ limit: '16kb' }))
   app.use('/api/auth', async (req, res, next) => {
     const authorization = req.get('Authorization')
     const cookieValue = req.get('Cookie')?.split(';').map((part) => part.trim()).find((part) => part.startsWith(`${cookieName}=`))?.slice(cookieName.length + 1)
