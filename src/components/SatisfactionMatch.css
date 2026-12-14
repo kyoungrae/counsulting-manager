@@ -165,42 +165,47 @@
     display: flex;
     gap: 16px;
     align-items: center;
+    flex-wrap: wrap;
 }
 
-.filter-checkboxes {
+.stats-filter-text {
     display: flex;
-    gap: 12px;
+    flex-wrap: wrap;
+    gap: 14px;
     align-items: center;
-    padding-left: 16px;
-    margin-left: 16px;
-    border-left: 1px solid #ddd;
-}
-
-.filter-checkbox {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 0.9rem;
-    color: #555;
-    cursor: pointer;
-    user-select: none;
-}
-
-.filter-checkbox input[type="checkbox"],
-.filter-checkbox input[type="radio"] {
-    cursor: pointer;
-    width: 16px;
-    height: 16px;
 }
 
 .stat-item {
     font-size: 0.9rem;
     color: #666;
+    white-space: nowrap;
 }
 
-.stat-item strong {
+.stat-item.active {
     color: #00462A;
-    margin-left: 4px;
+}
+
+.stat-count-btn {
+    display: inline;
+    margin: 0;
+    padding: 0;
+    border: none;
+    background: none;
+    color: #00462A;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.15s, color 0.15s;
+}
+
+.stat-count-btn:hover {
+    border-bottom-color: #00462A;
+}
+
+.stat-item.active .stat-count-btn {
+    border-bottom-color: #00462A;
 }
 
 .table-container {
@@ -216,13 +221,40 @@
 .comparison-table th {
     position: sticky;
     top: 0;
+    z-index: 1;
     background: #f8f9fa;
-    padding: 6px 12px;
+    padding: 14px 12px;
     text-align: center;
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: #555;
-    border-bottom: 1px solid #eee;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #444;
+    border: 1px solid #e8ece9;
+    border-top: none;
+    border-left: none;
+    font-family: var(--font-header);
+    vertical-align: middle;
+}
+
+.th-label {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    line-height: 1.25;
+}
+
+.th-label-main {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-weight: 700;
+}
+
+.th-label-sub {
+    font-size: 0.72rem;
+    font-weight: 400;
+    color: #9aa3a0;
+    letter-spacing: -0.01em;
 }
 
 .comparison-table th.sortable {
@@ -243,11 +275,17 @@
 }
 
 .comparison-table td {
-    padding: 6px 12px;
-    border-bottom: 1px solid #f0f0f0;
+    padding: 8px 12px;
+    border: 1px solid #eef2f0;
+    border-top: none;
+    border-left: none;
     color: #333;
     font-size: 0.9rem;
     text-align: center;
+}
+
+.comparison-table tbody tr:nth-child(even) {
+    background-color: #fbfcfc;
 }
 
 .comparison-table tr:hover {
@@ -459,17 +497,23 @@
     text-align: center;
 }
 
+.excel-style-table th {
+    font-family: var(--font-header);
+}
+
 .excel-header-main {
     background-color: #3b82f6;
     /* Blue in image */
     color: white;
     font-weight: 700;
+    font-family: var(--font-header);
 }
 
 .excel-header-sub {
     background-color: #f3f4f6;
     color: #374151;
     font-weight: 600;
+    font-family: var(--font-header);
 }
 
 .excel-total-row {
@@ -492,6 +536,7 @@
     color: white;
     font-weight: 700;
     width: 80px;
+    font-family: var(--font-header);
 }
 
 .excel-summary-header {
@@ -500,6 +545,7 @@
     padding: 8px 16px;
     display: inline-block;
     border-radius: 4px 4px 0 0;
+    font-family: var(--font-header);
     font-weight: 600;
 }
 
